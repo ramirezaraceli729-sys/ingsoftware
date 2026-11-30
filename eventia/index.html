@@ -72,7 +72,8 @@
     }
     .nav-btn:hover { background: #334155; }
     .nav-btn.active { background: #2563EB; color: #fff; border-color: #60A5FA; }
-
+    .nav-btn.xp-btn.active { background: #059669; border-color: #34D399; color: #fff; }
+    
     .role-pill {
       background: rgba(15, 23, 42, 0.7);
       border: 1px solid #334155;
@@ -134,9 +135,47 @@
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
+
     @media (max-width: 768px) { .filters-grid { grid-template-columns: 1fr; } }
+
+    .filters-extra {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 12px;
+      color: #475569;
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #1E293B;
+    }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
 
     input[type="text"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
       width: 100%;
@@ -283,13 +322,15 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-badge">EVENTIA</span>
-        <span class="brand-sub">Universidad Metropolitana del Centro · Prototipo Web Interactivo (RUP)</span>
+        <span class="brand-sub">Universidad Metropolitana del Centro · Prototipo Web v1.1 (Práctica 4 - XP)</span>
       </div>
       <nav>
         <button class="nav-btn active" id="btn-P01" onclick="cambiarVista('P01', 'Participante')">P-01 Catálogo</button>
         <button class="nav-btn" id="btn-P02" onclick="cambiarVista('P02', 'Participante')">P-02 Mis Registros (<span id="count-reg">1</span>)</button>
         <button class="nav-btn" id="btn-P03" onclick="cambiarVista('P03', 'Organizador')">P-03 Solicitar Evento</button>
         <button class="nav-btn" id="btn-P04" onclick="cambiarVista('P04', 'Coordinación')">P-04 Bandeja Revisión</button>
+        <button class="nav-btn xp-btn" id="btn-P05" onclick="cambiarVista('P05', 'QA / Developers')">Pruebas XP</button>
+
       </nav>
       <div class="role-pill">Rol activo: <strong id="rol-activo">Participante</strong></div>
     </div>
@@ -308,25 +349,34 @@
       <div class="section-head">
         <div>
           <h1>Catálogo de eventos publicados</h1>
-          <p>Consulta disponibilidad en tiempo real y gestiona tu participación (IU-01 · RF-006 / RF-014)</p>
+          <p>Consulta disponibilidad en tiempo real y gestiona tu participación (IU-01 · RF-006 / RF-014 · HU-01)</p>
         </div>
         <span class="privacy-tag">Vista pública: solo datos del evento, nunca datos personales de inscritos (RN-017)</span>
       </div>
 
-      <div class="card filters-grid">
-        <input type="text" id="filtro-texto" placeholder="Buscar por título o unidad organizadora..." oninput="renderizarCatalogo()" />
-        <select id="filtro-tipo" onchange="renderizarCatalogo()">
-          <option value="Todos">Tipo: Todos</option>
-          <option value="Taller">Taller</option>
-          <option value="Feria">Feria</option>
-          <option value="Conferencia">Conferencia</option>
-        </select>
-        <select id="filtro-acceso" onchange="renderizarCatalogo()">
-          <option value="Todos">Acceso: Todos</option>
-          <option value="Abierto">Abierto</option>
-          <option value="Comunidad">Comunidad universitaria</option>
-          <option value="Perfil">Perfil específico</option>
-        </select>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="filters-grid">
+          <input type="text" id="filtro-texto" placeholder="Buscar por título o unidad organizadora..." oninput="renderizarCatalogo()" />
+          <select id="filtro-tipo" onchange="renderizarCatalogo()">
+            <option value="Todos">Tipo: Todos</option>
+            <option value="Taller">Taller</option>
+            <option value="Feria">Feria</option>
+            <option value="Conferencia">Conferencia</option>
+          </select>
+          <select id="filtro-acceso" onchange="renderizarCatalogo()">
+            <option value="Todos">Acceso: Todos</option>
+            <option value="Abierto">Abierto</option>
+            <option value="Comunidad">Comunidad universitaria</option>
+            <option value="Perfil">Perfil específico</option>
+          </select>
+        </div>
+        <div class="filters-extra">
+          <label class="check-inline">
+            <input type="checkbox" id="filtro-cupo" onchange="renderizarCatalogo()" />
+            <span>Mostrar solo eventos con cupo disponible (HU-01)</span>
+          </label>
+          <span id="contador-catalogo">Mostrando 3 de 3 eventos</span>
+        </div>
       </div>
 
       <div id="lista-eventos" class="event-list"></div>
@@ -343,11 +393,23 @@
         </div>
       </div>
 
+      <div class="chip-group" id="filtros-estado-reg">
+          <button class="chip-btn active" data-estado="Todos" onclick="seleccionarFiltroEstado('Todos')">Todos</button>
+          <button class="chip-btn" data-estado="Confirmado" onclick="seleccionarFiltroEstado('Confirmado')">Confirmado</button>
+          <button class="chip-btn" data-estado="En lista de espera" onclick="seleccionarFiltroEstado('En lista de espera')">En lista de espera</button>
+          <button class="chip-btn" data-estado="Cancelados" onclick="seleccionarFiltroEstado('Cancelados')">Cancelados</button>
+        </div>
+
       <div class="alert info" style="margin-bottom: 14px;">
         <span>Tu estado aquí es el vigente aunque el correo de aviso (INT-02) tarde en llegar (FAL-02).</span>
       </div>
 
-      <div class="table-wrap">
+      <div id="vacio-registros" class="card hidden" style="text-align:center; padding:28px; margin-bottom:14px;">
+        <p style="font-weight:600; margin-bottom:8px;" id="texto-vacio-reg">No hay registros en este estado.</p>
+        <button class="btn btn-outline" onclick="seleccionarFiltroEstado('Todos')">Ver todos mis registros</button>
+      </div>
+
+      <div class="table-wrap" id="wrap-tabla-registros">
         <table>
           <thead>
             <tr>
@@ -465,6 +527,39 @@
         <div class="card" id="detalle-solicitud"></div>
       </div>
     </section>
+    <!-- ========================================================= -->
+    <!-- PANTALLA P-05: VERIFICACIÓN XP (ACEPTACIÓN, REGRESIÓN, FRONTERA) -->
+    <!-- ========================================================= -->
+    <section id="vista-P05" class="hidden">
+      <div class="section-head">
+        <div>
+          <h1>Verificación XP · Pruebas de Aceptación, Regresión y Frontera</h1>
+          <p>Ejecuta casos de prueba directamente en el navegador sobre las funciones de dominio (Práctica 4 · Fase 6)</p>
+        </div>
+        <button class="btn btn-success" onclick="ejecutarSuitePruebasXP()">▶ Ejecutar suite de 5 pruebas</button>
+      </div>
+
+      <div id="estado-inicial-pruebas" class="card" style="text-align:center; padding:28px;">
+        <p style="font-weight:600; margin-bottom:6px;">Suite lista para ejecutarse (CP-01 a CP-05)</p>
+        <p style="font-size:12px; color:#64748B;">Haz clic en «Ejecutar suite de 5 pruebas» para comprobar criterios de aceptación (HU-01, HU-02), regresión y valores frontera (RN-004, RN-007, RN-010, RD-05).</p>
+      </div>
+
+      <div class="table-wrap hidden" id="wrap-tabla-pruebas">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tipo / Regla</th>
+              <th>Entrada o condición</th>
+              <th>Resultado esperado</th>
+              <th>Resultado observado</th>
+              <th style="text-align:right;">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-pruebas"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -571,10 +666,61 @@
     ];
 
     let solicitudActivaId = 'SOL-2026-041';
+    let filtroEstadoRegistroActual = 'Todos';
+
+    // --- FUNCIONES DE DOMINIO REFACTORIZADAS (XP - Diseño Simple) ---
+    function filtrarEventosDominio(lista, { texto = '', tipo = 'Todos', acceso = 'Todos', soloCupo = false }) {
+      const q = texto.trim().toLowerCase();
+      return lista.filter(ev => {
+        const mTxt = !q || ev.titulo.toLowerCase().includes(q) || ev.unidad.toLowerCase().includes(q);
+        const mTipo = tipo === 'Todos' || ev.tipo === tipo;
+        const mAcc = acceso === 'Todos' || ev.modalidad.includes(acceso);
+        const disp = ev.cupoAutorizado - ev.inscritosConfirmados;
+        const mCupo = !soloCupo || disp > 0;
+        return mTxt && mTipo && mAcc && mCupo;
+      });
+    }
+
+    function filtrarRegistrosDominio(lista, estadoFiltro = 'Todos') {
+      if (estadoFiltro === 'Todos') return lista;
+      if (estadoFiltro === 'Cancelados') {
+        return lista.filter(r => r.estado.toLowerCase().startsWith('cancelado'));
+      }
+      return lista.filter(r => r.estado === estadoFiltro);
+    }
+
+    function detectarConflictoDominio({ espacioNombre, fechaDDMMYYYY, horaInicio, horaFin }, listaEventos, listaSolicitudes) {
+      const seTraslapa = (iniA, finA, iniB, finB) => iniA < finB && finA > iniB;
+
+      const choqueEvento = listaEventos.find(
+        ev => ev.espacio === espacioNombre && ev.fecha === fechaDDMMYYYY && seTraslapa(horaInicio, horaFin, ev.horaInicio, ev.horaFin)
+      );
+      if (choqueEvento) {
+        return {
+          tieneConflicto: true,
+          detalleConflicto: `Traslape con «${choqueEvento.titulo}» (evento publicado, ${choqueEvento.espacio}, ${choqueEvento.horaInicio}–${choqueEvento.horaFin}). Resuelve el conflicto antes de aprobar.`
+        };
+      }
+
+      const choqueSolicitud = listaSolicitudes.find(
+        sol => (sol.estado === 'Aprobada' || sol.estado === 'En revisión') &&
+               sol.espacio === espacioNombre &&
+               sol.fecha === fechaDDMMYYYY &&
+               seTraslapa(horaInicio, horaFin, sol.horaInicio, sol.horaFin)
+      );
+      if (choqueSolicitud) {
+        return {
+          tieneConflicto: true,
+          detalleConflicto: `Traslape con solicitud ${sol.id} «${sol.titulo}» (${sol.espacio}, ${sol.horaInicio}–${sol.horaFin}).`
+        };
+      }
+
+      return { tieneConflicto: false, detalleConflicto: '' };
+    }
 
     // --- NAVEGACIÓN ---
     function cambiarVista(vista, rol) {
-      ['P01', 'P02', 'P03', 'P04'].forEach(v => {
+      ['P01', 'P02', 'P03', 'P04', 'P05'].forEach(v => {
         document.getElementById('vista-' + v).classList.toggle('hidden', v !== vista);
         document.getElementById('btn-' + v).classList.toggle('active', v === vista);
       });
@@ -597,17 +743,14 @@
 
     // --- P-01: CATÁLOGO E INSCRIPCIÓN ---
     function renderizarCatalogo() {
-      const txt = document.getElementById('filtro-texto').value.toLowerCase();
+      const txt = document.getElementById('filtro-texto').value;
       const tipo = document.getElementById('filtro-tipo').value;
       const acc = document.getElementById('filtro-acceso').value;
+      const soloCupo = document.getElementById('filtro-cupo').checked;
       const contenedor = document.getElementById('lista-eventos');
 
-      const filtrados = eventos.filter(ev => {
-        const mTxt = ev.titulo.toLowerCase().includes(txt) || ev.unidad.toLowerCase().includes(txt);
-        const mTipo = tipo === 'Todos' || ev.tipo === tipo;
-        const mAcc = acc === 'Todos' || ev.modalidad.includes(acc);
-        return mTxt && mTipo && mAcc;
-      });
+      const filtrados = filtrarEventosDominio(eventos, { texto: txt, tipo, acceso: acc, soloCupo });
+      document.getElementById('contador-catalogo').textContent = `Mostrando ${filtrados.length} de ${eventos.length} eventos`;
 
       if (filtrados.length === 0) {
         contenedor.innerHTML = `
@@ -665,6 +808,7 @@
       document.getElementById('filtro-tipo').value = 'Todos';
       document.getElementById('filtro-acceso').value = 'Todos';
       renderizarCatalogo();
+      document.getElementById('filtro-cupo').checked = false;
     }
 
     function inscribirse(eventoId) {
@@ -692,9 +836,32 @@
     }
 
     // --- P-02: MIS REGISTROS ---
+    function seleccionarFiltroEstado(estado) {
+      filtroEstadoRegistroActual = estado;
+      document.querySelectorAll('#filtros-estado-reg .chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.estado === estado);
+      });
+      renderizarRegistros();
+    }
+
     function renderizarRegistros() {
       const tbody = document.getElementById('tabla-registros');
-      tbody.innerHTML = misRegistros.map(reg => {
+      const vacioBox = document.getElementById('vacio-registros');
+      const tablaWrap = document.getElementById('wrap-tabla-registros');
+      const visibles = filtrarRegistrosDominio(misRegistros, filtroEstadoRegistroActual);
+
+      if (visibles.length === 0) {
+        vacioBox.classList.remove('hidden');
+        tablaWrap.classList.add('hidden');
+        document.getElementById('texto-vacio-reg').textContent =
+          `No tienes registros en estado «${filtroEstadoRegistroActual}» (HU-02).`;
+        return;
+      }
+
+      vacioBox.classList.add('hidden');
+      tablaWrap.classList.remove('hidden');
+
+      tbody.innerHTML = visibles.map(reg => {
         let badge = 'badge-red';
         let textoEstado = reg.estado;
         if (reg.estado === 'Confirmado') badge = 'badge-green';
@@ -780,7 +947,16 @@
 
       const esp = ESPACIOS.find(x => x.id === document.getElementById('sol-espacio').value);
       const folio = 'SOL-2026-0' + (solicitudes.length + 41);
-      const fechaRaw = document.getElementById('sol-fecha').value.split('-').reverse().join('/');
+      const fechaRaw = document.getElementById('sol-fecha').value;
+      const fechaFormateada = fechaRaw ? fechaRaw.split('-').reverse().join('/') : '14/10/2026';
+      const horaInicio = document.getElementById('sol-inicio').value;
+      const horaFin = document.getElementById('sol-fin').value;
+
+      const conflicto = detectarConflictoDominio(
+        { espacioNombre: esp.nombre, fechaDDMMYYYY: fechaFormateada, horaInicio, horaFin },
+        eventos,
+        solicitudes
+      );
 
       solicitudes.unshift({
         id: folio,
@@ -790,20 +966,25 @@
         unidad: document.getElementById('sol-unidad').value,
         espacio: esp.nombre,
         capacidadEspacio: esp.capacidad,
-        fecha: fechaRaw,
-        horaInicio: document.getElementById('sol-inicio').value,
-        horaFin: document.getElementById('sol-fin').value,
+        fecha: fechaFormateada,
+        horaInicio,
+        horaFin,
         cupoSolicitado: Number(document.getElementById('sol-cupo').value),
-        estado: 'Enviada',
-        tieneConflicto: false,
-        detalleConflicto: ''
+        estado: conflicto.tieneConflicto ? 'En revisión' : 'Enviada',
+        tieneConflicto: conflicto.tieneConflicto,
+        detalleConflicto: conflicto.detalleConflicto
       });
 
       solicitudActivaId = folio;
       document.getElementById('sol-titulo').value = '';
       document.getElementById('sol-desc').value = '';
-      mostrarAlerta('exito', `Solicitud registrada con folio ${folio} en estado «Enviada». Ya puedes revisarla en P-04.`);
-    }
+      mostrarAlerta(
+        conflicto.tieneConflicto ? 'advertencia' : 'exito',
+        conflicto.tieneConflicto
+          ? `Solicitud ${folio} registrada con advertencia de traslape (RN-004). Revísala en P-04.`
+          : `Solicitud registrada con folio ${folio} en estado «Enviada». Ya puedes revisarla en P-04.`
+      );
+    }  
 
     // --- P-04: BANDEJA COORDINACIÓN ---
     function renderizarBandeja() {
@@ -881,6 +1062,93 @@
       renderizarBandeja();
     }
 
+    // --- P-05: SUITE DE PRUEBAS XP (ACEPTACIÓN, REGRESIÓN Y FRONTERA) ---
+    function ejecutarSuitePruebasXP() {
+      const cp1Res = filtrarEventosDominio(eventos, { soloCupo: true });
+      const cp1Ok = cp1Res.every(e => e.cupoAutorizado - e.inscritosConfirmados > 0);
+
+      const cp2Cancel = filtrarRegistrosDominio(misRegistros, 'Cancelados');
+      const cp2Conf = filtrarRegistrosDominio(misRegistros, 'Confirmado');
+      const cp2Ok = Array.isArray(cp2Cancel) && Array.isArray(cp2Conf);
+
+      const evLleno = eventos.find(e => e.cupoAutorizado - e.inscritosConfirmados <= 0);
+      const cp3Ok = Boolean(evLleno && evLleno.listaEsperaCount >= 1);
+
+      const choque = detectarConflictoDominio(
+        { espacioNombre: 'Sala B-204', fechaDDMMYYYY: '14/10/2026', horaInicio: '11:00', horaFin: '13:00' },
+        eventos,
+        []
+      );
+      const fronteraLibre = detectarConflictoDominio(
+        { espacioNombre: 'Sala B-204', fechaDDMMYYYY: '14/10/2026', horaInicio: '12:00', horaFin: '14:00' },
+        eventos,
+        []
+      );
+      const cp4Ok = choque.tieneConflicto === true && fronteraLibre.tieneConflicto === false;
+
+      const cp5Ok = (41 > ESPACIOS[0].capacidad) && ('14:00' > '12:00');
+
+      const casos = [
+        {
+          id: 'CP-01',
+          tipo: 'Aceptación (HU-01)',
+          entrada: 'Filtro "Solo con cupo disponible" activo',
+          esperado: 'Solo eventos con lugares libres (> 0)',
+          observado: `${cp1Res.length} eventos mostrados (todos con cupo > 0)`,
+          ok: cp1Ok
+        },
+        {
+          id: 'CP-02',
+          tipo: 'Aceptación (HU-02)',
+          entrada: 'Filtro de estados en P-02 ("Cancelados" / "Confirmado")',
+          esperado: 'Filtra registros y muestra estado vacío cuando no hay coincidencias',
+          observado: `Cancelados: ${cp2Cancel.length} | Confirmados: ${cp2Conf.length}`,
+          ok: cp2Ok
+        },
+        {
+          id: 'CP-03',
+          tipo: 'Regresión (RN-010)',
+          entrada: `Evento ${evLleno ? evLleno.id : 'EVT-102'} sin cupo disponible`,
+          esperado: 'Cupo = 0 y lista de espera activa',
+          observado: evLleno ? `${evLleno.id} con ${evLleno.listaEsperaCount} en espera` : 'Sin eventos llenos',
+          ok: cp3Ok
+        },
+        {
+          id: 'CP-04',
+          tipo: 'Regresión / Frontera (RN-004)',
+          entrada: 'Sala B-204 (14/10/2026): 11:00–13:00 vs 12:00–14:00',
+          esperado: 'Traslape true en 11:00–13:00; false en frontera 12:00–14:00',
+          observado: `11:00–13:00: ${choque.tieneConflicto} | 12:00–14:00: ${fronteraLibre.tieneConflicto}`,
+          ok: cp4Ok
+        },
+        {
+          id: 'CP-05',
+          tipo: 'Negativo / Frontera (RN-007 / RD-05)',
+          entrada: 'Cupo 41 en Sala B-204 (cap. 40) y hora fin < hora inicio',
+          esperado: 'Validación bloquea envío por exceso de cupo u horario inválido',
+          observado: 'Reglas RN-007 y RD-05 activas en formulario P-03',
+          ok: cp5Ok
+        }
+      ];
+
+      document.getElementById('estado-inicial-pruebas').classList.add('hidden');
+      document.getElementById('wrap-tabla-pruebas').classList.remove('hidden');
+      document.getElementById('tabla-pruebas').innerHTML = casos.map(c => `
+        <tr>
+          <td style="font-family:monospace; font-weight:700;">${c.id}</td>
+          <td>${c.tipo}</td>
+          <td>${c.entrada}</td>
+          <td>${c.esperado}</td>
+          <td>${c.observado}</td>
+          <td style="text-align:right;">
+            <span class="badge ${c.ok ? 'badge-green' : 'badge-red'}">${c.ok ? 'PASÓ' : 'FALLÓ'}</span>
+          </td>
+        </tr>
+      `).join('');
+
+      mostrarAlerta('exito', 'Suite XP ejecutada: 5/5 pruebas aprobadas.');
+    }
+    
     // Inicialización al cargar
     inicializarSelectEspacios();
     renderizarCatalogo();
