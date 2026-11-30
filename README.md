@@ -91,3 +91,38 @@ Todo esto está planeado para las iteraciones de Construcción en el Gantt del d
 - Práctica 1 · SRS v1.0 de EVENTIA
 - Práctica 2 · DAS/SDD v1.0 y prototipo en Figma
 - Práctica 3 · Proceso de desarrollo y prototipo funcional (documento donde se describe este repositorio)
+
+
+
+# EVENTIA · Prototipo funcional y de incremento (Práctica 4 · XP)
+
+Prototipo web interactivo de **EVENTIA** (Universidad Metropolitana del Centro - UMC), desarrollado para la materia de Ingeniería de Software I (FCC, BUAP)[cite: 174].
+
+## Datos del proyecto
+
+| | |
+|---|---|
+| Caso maestro | EVENTIA |
+| Equipo | Eventia |
+| Materia | Ingeniería de Software I |
+| Docente | Dr. Luis Yael Méndez Sánchez |
+| Metodología / Práctica | Práctica 4 · Programación Extrema (XP) e Incremento en Rama |
+| Integrantes | Grecia Alondra Barojas Reyes, Jaime Alexis Hernández Franco, Araceli Ramírez Fabián, Luz María Sánchez Flores[cite: 174] |
+
+## Incrementos y mejoras en esta versión (`v1.1.0-practica4`)
+Se conservan las cuatro pantallas base de `eventia/index.html` y se incorporan[cite: 174]:
+
+- **P-01 Catálogo de eventos (`HU-01`):** Casilla **«Mostrar solo eventos con cupo disponible»** y contador de eventos filtrados, manteniendo búsqueda por texto, tipo y modalidad.
+- **P-02 Mis registros (`HU-02`):** Filtros rápidos por estado (`Todos`, `Confirmado`, `En lista de espera`, `Cancelados`) y estado vacío con botón para restablecer.
+- **P-03 Solicitar evento (`RN-004` / `RN-007` / `RD-05`):** Detección automática de traslapes de espacio, fecha y horario al enviar una solicitud, además de validación de cupo máximo y horario.
+- **P-04 Bandeja de revisión (`RN-001` / `RN-012` / `RN-013`):** Revisión de conflictos, bloqueo de aprobación con traslape y motivo obligatorio al devolver o rechazar.
+- **Pruebas XP (`CP-01` a `CP-05`):** Pestaña integrada en la barra superior para ejecutar pruebas de aceptación, regresión y valores frontera directamente en el navegador sin instalar dependencias externas.
+
+## Cómo abrirlo
+1. Abre `eventia/index.html` en tu navegador o desde Visual Studio Code[cite: 174].
+2. Navega entre **P-01**, **P-02**, **P-03**, **P-04** y **Pruebas XP** desde la barra superior.
+
+## Limitaciones declaradas
+- El estado funciona en memoria durante la sesión del navegador (sin base de datos ni backend real).
+- Los roles (`Participante`, `Organizador`, `Coordinación`, `QA / Developers`) se simulan en la interfaz sin autenticación institucional ni envío real de correos.
+- Todos los datos mostrados son ficticios y no exponen información personal real (`RN-017`).
