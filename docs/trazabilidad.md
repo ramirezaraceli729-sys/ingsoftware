@@ -9,17 +9,16 @@ Estados:
 
 ## Por componente
 
-| Componente (DAS/SDD) | Dónde está en el prototipo | Funciones del código | Requisitos y reglas | Estado |
-|---|---|---|---|---|
-| COMP-01 Autenticación y permisos | Rol activo en la barra superior; cambia según la pantalla | `cambiarVista()` | RF-001, RF-002 | Simulado (no hay inicio de sesión; PNT-01 pendiente) |
-| COMP-02 Gestión de eventos | P-01 Catálogo (PNT-02), P-03 Solicitar evento (PNT-06/07) y P-04 Bandeja (PNT-09) | `renderizarCatalogo()`, `validarFormularioSolicitud()`, `enviarSolicitud()`, `dictaminar()` | RF-003, RF-004, RF-009, RF-014, RD-05, RD-07 | Implementado en frontend |
-| COMP-03 Gestión de espacios | Lista fija de espacios y su capacidad en P-03; advertencia de traslape en P-04 | `inicializarSelectEspacios()`, `renderizarBandeja()` | RF-008, RF-009, RF-020, RN-004, RN-007 | Simulado (lista estática; el traslape está precargado en SOL-2026-041; sin calendario ni bloqueos) |
-| COMP-04 Inscripciones y lista de espera | P-01 Catálogo (PNT-02) y P-02 Mis registros (PNT-05) | `inscribirse()`, `cancelarRegistro()`, `renderizarRegistros()` | RF-005, RF-006, RF-015, RF-016, RF-018, RF-019, RN-009, RN-010, RN-011, RN-017 | Implementado en frontend |
-| COMP-05 Notificaciones | Aviso en P-02 sobre el correo (FAL-02) y mensajes en pantalla | `mostrarAlerta()` | RF-007, RF-021 | Simulado (no se envían correos) |
-| COMP-06 Bitácora | Mensaje «asentada en bitácora» al dictaminar en P-04 | `dictaminar()` (solo el mensaje) | RF-022 | Simulado (no se guarda ni se consulta un historial) |
-| COMP-07 Reportes | — | — | RF-023 | Pendiente |
-| COMP-08 Administración de catálogos | Lista fija de espacios (`ESPACIOS`) | — | RF-024 | Pendiente |
-
+|Componente (DAS/SDD),Dónde está en el prototipo,Funciones del código (19/19),Requisitos y reglas,Estado
+COMP-01 Autenticación y permisos,Rol activo en la barra superior; cambia según la pantalla,cambiarVista(),"RF-001, RF-002",Simulado (sin inicio de sesión; PNT-01 pendiente)
+COMP-02 Gestión de eventos,"P-01 Catálogo (PNT-02), P-03 Solicitar (PNT-06/07) y P-04 Bandeja (PNT-09)","filtrarEventosDominio(), renderizarCatalogo(), limpiarFiltros(), validarFormularioSolicitud(), enviarSolicitud(), renderizarBandeja(), seleccionarSolicitud(), dictaminar()","RF-003, RF-004, RF-009, RF-014, RD-05, RD-07",Implementado en frontend
+COMP-03 Gestión de espacios,Lista fija de espacios en P-03 y detección de traslape en P-03/P-04,"inicializarSelectEspacios(), detectarConflictoDominio(), renderizarBandeja()","RF-008, RF-009, RF-020, RN-004, RN-007",Parcial / Simulado (lista estática en memoria; sin calendario ni bloqueos)
+COMP-04 Inscripciones y lista de espera,P-01 Catálogo (PNT-02) y P-02 Mis registros (PNT-05),"inscribirse(), filtrarRegistrosDominio(), seleccionarFiltroEstado(), renderizarRegistros(), cancelarRegistro()","RF-005, RF-006, RF-015, RF-016, RF-018, RF-019, RN-009, RN-010, RN-011, RN-017",Implementado en frontend
+COMP-05 Notificaciones,Mensajes de alerta globales en pantalla,"mostrarAlerta(), cerrarAlerta()","RF-007, RF-021",Simulado (avisos visuales; sin envío de correo)
+COMP-06 Bitácora,Mensaje «asentada en bitácora» al dictaminar en P-04,dictaminar() (solo mensaje),RF-022,Simulado (sin persistencia ni consulta histórica)
+COMP-07 Reportes,—,—,RF-023,Pendiente
+COMP-08 Administración de catálogos,Lista fija de espacios (ESPACIOS),—,RF-024,Pendiente
+Soporte de verificación interna,Pestaña P-05 Pruebas XP en barra superior,ejecutarSuitePruebasXP(),Verificación interna XP (CP-01..CP-05),Implementado en frontend
 ## Pantallas de Figma
 
 | Pantalla Figma | En el prototipo | Estado |
