@@ -16,9 +16,8 @@ COMP-03 Gestión de espacios,Lista fija de espacios en P-03 y detección de tras
 COMP-04 Inscripciones y lista de espera,P-01 Catálogo (PNT-02) y P-02 Mis registros (PNT-05),"inscribirse(), filtrarRegistrosDominio(), seleccionarFiltroEstado(), renderizarRegistros(), cancelarRegistro()","RF-005, RF-006, RF-015, RF-016, RF-018, RF-019, RN-009, RN-010, RN-011, RN-017",Implementado en frontend
 COMP-05 Notificaciones,Mensajes de alerta globales en pantalla,"mostrarAlerta(), cerrarAlerta()","RF-007, RF-021",Simulado (avisos visuales; sin envío de correo)
 COMP-06 Bitácora,Mensaje «asentada en bitácora» al dictaminar en P-04,dictaminar() (solo mensaje),RF-022,Simulado (sin persistencia ni consulta histórica)
-COMP-07 Reportes,—,—,RF-023,Pendiente
-COMP-08 Administración de catálogos,Lista fija de espacios (ESPACIOS),—,RF-024,Pendiente
-Soporte de verificación interna,Pestaña P-05 Pruebas XP en barra superior,ejecutarSuitePruebasXP(),Verificación interna XP (CP-01..CP-05),Implementado en frontend
+| **COMP-07 Reportes** | No implementado en la interfaz actual (fuera del flujo piloto P-01..P-05) | — (sin función en cliente) | RF-023 | Pendiente (requiere persistencia en backend para métricas y exportación institucional) |
+| **COMP-08 Administración de catálogos** | Lista fija de espacios (`ESPACIOS`) en memoria para P-03 | — (sin CRUD administrativo) | RF-024 | Pendiente (catálogo estático en cliente; gestión dinámica pendiente para versión con BD) |
 ## Pantallas de Figma
 
 | Pantalla Figma | En el prototipo | Estado |
